@@ -144,7 +144,7 @@ source "$NVM_DIR/nvm.sh"
 ```
 </details>
 
-#### 2. NVM & Node.js 설치
+<details> <summary>② NVM & Node.js 설치</summary>
 
 ```bash
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
@@ -159,8 +159,8 @@ nvm alias default 18
 node -v
 npm -v
 ```
-
-#### 3. GitHub 연동
+</details>
+<details> <summary>③ GitHub 연동</summary>
 ```bash
 # ssh-keygen 키 생성
 ssh-keygen 
@@ -168,14 +168,14 @@ ssh-keygen
 # 저장소 clone
 git clone git@github.com:100-hours-a-week/1-team-YouTIL-fe.git
 ```
-
-#### 4. 웹 서버: Nginx 설치 및 설정
+</details>
+<details> <summary>④ Nginx 설치 및 방화벽 설정</summary>정
 ```bash
 sudo apt install -y nginx
 sudo ufw allow 'Nginx Full'  # 방화벽 허용
 ```
-
-#### 5. React 앱 배포용 환경 (정적 파일)
+</details>
+<details> <summary>⑤ React 앱 정적 배포 환경 설정</summary>
 ```bash
 server {
     listen 80;
@@ -189,11 +189,11 @@ server {
     }
 }
 ```
-
-#### 6. SSL 인증서 (HTTPS)
+</details>
+<details> <summary>⑥ SSL 인증서 (HTTPS) 설정</summary>
 ```sudo apt install certbot python3-certbot-nginx
 
 # Let's Encrypt SSL 발급
 sudo certbot --nginx -d your-domain.com
 ```
-
+</details>
