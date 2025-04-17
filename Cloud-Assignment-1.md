@@ -163,10 +163,8 @@ npm -v
 
 <details> <summary>③ GitHub 연동</summary>
 ```bash
-# ssh-keygen 키 생성
 ssh-keygen 
 
-# 저장소 clone
 git clone git@github.com:100-hours-a-week/1-team-YouTIL-fe.git
 ```
 </details>
@@ -174,7 +172,7 @@ git clone git@github.com:100-hours-a-week/1-team-YouTIL-fe.git
 <details> <summary>④ Nginx 설치 및 방화벽 설정</summary>
 ```bash
 sudo apt install -y nginx
-sudo ufw allow 'Nginx Full'  # 방화벽 허용
+sudo ufw allow 'Nginx Full'  
 ```
 </details>
 
