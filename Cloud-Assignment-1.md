@@ -104,3 +104,35 @@ YOUTIL 프로젝트는 초기 단계에서 빠른 기능 구현과 실험 중심
 
 ---
 
+# 배포 절차 설명서
+
+## 프론트 배포
+
+### 👀 스택
+
+GCP Compute Engine + Nginx
+
+---
+
+### 🪧 구성 개요
+
+| 항목 | 설명 |
+|------|------|
+| 코드 저장소 | https://github.com/100-hours-a-week/1-team-YouTIL-fe |
+| 서버 OS | Ubuntu |
+| 서버 사양 | e2-medium (vCPU 2개, 메모리 4GB) |
+| 환경 | Node.js 18+, npm |
+| 프레임워크 | React or Next.js |
+| 웹 서버 | Nginx (정적 파일 서빙) |
+| 빌드 위치 | `/home/ubuntu/1-team-YouTIL-fe/` |
+| 정적 배포 경로 | `/var/www/youtil-fe/` |
+
+---
+
+### ⚙️ 환경 설정
+
+#### 1. 우분투 서버 기본 설정
+
+```bash
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y curl git unzip nginx
