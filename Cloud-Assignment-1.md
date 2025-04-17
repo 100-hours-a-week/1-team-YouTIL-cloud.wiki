@@ -131,7 +131,7 @@ GCP Compute Engine + Nginx
 
 ### ⚙️ 환경 설정
 
-#### 1. 우분투 서버 기본 설정
+<details> <summary>① 우분투 서버 기본 설정</summary>
 
 ```bash
 sudo apt update && sudo apt upgrade -y
@@ -142,6 +142,8 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 export NVM_DIR="$HOME/.nvm"
 source "$NVM_DIR/nvm.sh"
 ```
+</details>
+
 #### 2. NVM & Node.js 설치
 
 ```bash
