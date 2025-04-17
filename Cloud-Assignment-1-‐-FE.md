@@ -1,7 +1,8 @@
-<h2>프론트 배포</h2>
-<h3>👀 스택</h3>
-<p>GCP Compute Engine + Nginx</p>
-<h3>🪧 구성 개요</h3>
+# 프론트 배포
+## 👀 스택
+GCP Compute Engine + Nginx
+
+## 🪧 구성 개요
 
 항목 | 설명
 -- | --
@@ -15,7 +16,7 @@
 정적 배포 경로 | /var/www/youtil-fe/
 
 
-<h3>⚙️ 환경 설정</h3>
+## ⚙️ 환경 설정
 <h3>1. 우분투 서버 기본 설정</h3>
 <pre><code class="language-bash"># 패키지 업데이트
 sudo apt update &amp;&amp; sudo apt upgrade -y
