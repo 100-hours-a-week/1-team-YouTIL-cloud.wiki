@@ -170,7 +170,7 @@ git clone git@github.com:100-hours-a-week/1-team-YouTIL-fe.git
 ```
 </details>
 
-<details> <summary>④ Nginx 설치 및 방화벽 설정</summary>정
+<details> <summary>④ Nginx 설치 및 방화벽 설정</summary>
 ```bash
 sudo apt install -y nginx
 sudo ufw allow 'Nginx Full'  # 방화벽 허용
