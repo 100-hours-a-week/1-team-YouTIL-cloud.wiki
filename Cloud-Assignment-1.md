@@ -141,19 +141,4 @@ curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 
 export NVM_DIR="$HOME/.nvm"
 source "$NVM_DIR/nvm.sh"
-
-2. NVM & Node.js 설치
-bash
-복사
-편집
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
-
-export NVM_DIR="$HOME/.nvm"
-source "$NVM_DIR/nvm.sh"
-
-nvm install 18
-nvm use 18
-nvm alias default 18
-
-node -v
-npm -v
+```
