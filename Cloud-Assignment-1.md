@@ -136,7 +136,7 @@ GCP Compute Engine + Nginx
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install -y curl git unzip nginx
-```bash
+
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.7/install.sh | bash
 
 export NVM_DIR="$HOME/.nvm"
