@@ -43,6 +43,8 @@ YOUTIL 프로젝트는 초기 단계에서 빠른 기능 구현과 실험 중심
 | **배포 방식** | 수동 SSH 접속 → Git pull → 빌드 및 실행 (`deploy.sh` 활용 예정) |
 | **보안** | SSH 키 인증 기반 접속, GCP 방화벽에서 포트 제어 (ex. 8000) |
 
+![youtil_cloud](https://github.com/user-attachments/assets/08ce8650-9438-467a-b3b0-fe6d8583a75c)
+
 ---
 
 # 5. 현행 배포 방식의 주요 문제점 및 한계
