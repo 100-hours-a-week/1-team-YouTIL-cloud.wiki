@@ -160,6 +160,7 @@ node -v
 npm -v
 ```
 </details>
+
 <details> <summary>③ GitHub 연동</summary>
 ```bash
 # ssh-keygen 키 생성
@@ -192,6 +193,7 @@ server {
 }
 ```
 </details>
+
 <details> <summary>⑥ SSL 인증서 (HTTPS) 설정</summary>
 ```sudo apt install certbot python3-certbot-nginx
 
