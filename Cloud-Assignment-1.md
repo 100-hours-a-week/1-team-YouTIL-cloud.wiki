@@ -163,10 +163,7 @@
 ![yt](https://github.com/user-attachments/assets/674d548e-a740-4e08-8dc7-61310d06f650)
 ---
 
-### 5.3 배포 파이프라인
----
-
-### 5.4 담당자 역할
+### 5.3 담당자 역할
 
 역할 | 담당자 | 설명
 -- | -- | --
@@ -177,10 +174,10 @@ AI 서버 배포 | kai.choi | AI 서버 코드 pull 및 모델 파일 최신화 
 장애 대응 담당자 | jenny.moon, minty.lee | 배포 실패나 서비스 장애 발생 시 즉시 복구 및 대응
 ---
 
-### [5.5 프론트 배포](./Cloud-Assignment-1-FE)
+### [5.4 프론트 배포](./Cloud-Assignment-1-FE)
 ---
 
-### [5.6 백엔드 배포](./Cloud-Assignment-1-BE)
+### [5.5 백엔드 배포](./Cloud-Assignment-1-BE)
 ---
 
-### [5.7 인공지능 배포](./Cloud-Assignment-1-AI)
+### [5.6 인공지능 배포](./Cloud-Assignment-1-AI)
