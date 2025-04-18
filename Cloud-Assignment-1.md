@@ -112,4 +112,4 @@ YOUTIL 프로젝트는 초기 단계에서 빠른 기능 구현과 실험 중심
 
 ## 6.2 [백엔드 배포](./Cloud-Assignment-1)
 
-## 6.3 [인공지능 배포](./Cloud-Assignment-1)
+## 6.3 [인공지능 배포](./Cloud Assignment 1 ‐ AI)
