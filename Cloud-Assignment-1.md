@@ -177,10 +177,10 @@ AI 서버 배포 | kai.choi | AI 서버 코드 pull 및 모델 파일 최신화 
 장애 대응 담당자 | jenny.moon, minty.lee | 배포 실패나 서비스 장애 발생 시 즉시 복구 및 대응
 ---
 
-### 5.5 프론트 배포
+### [5.5 프론트 배포](./Cloud-Assignment-1-FE)
 ---
 
-### 5.6 백엔드 배포
+### [5.6 백엔드 배포](./Cloud-Assignment-1-BE)
 ---
 
 ### [5.7 AI 배포](./Cloud-Assignment-1-AI)
