@@ -4,7 +4,7 @@
 ## ☁️ Cloud Home
 - [Home](./Home)
 
-## 🧱 1단계: Big Bang 방식 수작업 배포
+### 1단계: Big Bang 방식 수작업 배포
 
 - 🔗 [전체 과정 보기](./Cloud-Assignment-1)
 - 💻 [프론트엔드 배포](./Cloud-Assignment-1-FE)
@@ -13,7 +13,7 @@
 
 ---
 
-## 🔄 2단계: CI(지속적 통합) 파이프라인 구축
+### 2단계: CI(지속적 통합) 파이프라인 구축
 
 - 🔧 [전체 과정 보기](./Cloud-Assignment-2)
 - 💻 [프론트엔드 CI](./Cloud-Assignment-2-FE)
