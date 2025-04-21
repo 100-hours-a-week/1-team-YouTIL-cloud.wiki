@@ -60,6 +60,8 @@ curl -f https://youtil.co.kr
 
 - 백업 디렉토리 예시: `/var/www/youtil-fe-backup-20250421-1530`
 
+---
+
 ### **4.2 롤백 실행 방법**
 
 - 이전 백업된 빌드 파일을 복원하고, `start.sh`를 다시 실행:
@@ -69,6 +71,8 @@ rm -rf /var/www/youtil-fe
 cp -r /var/www/youtil-fe-backup-<timestamp> /var/www/youtil-fe
 nginx -s reload
 ```
+
+---
 
 ### **5. 배포 스크립트 (`start.sh`)**
 
@@ -128,6 +132,7 @@ nginx -s reload
 
 echo "[`date '+%F %T'`] ⚠️ 롤백 수행됨 → $BACKUP_DIR 복원" >> "$LOG_FILE"
 ```
+
 ---
 
 ### 7. GitHub Actions CD(`frontend-cd.yml`)
