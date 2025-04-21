@@ -31,7 +31,6 @@ CI 도입을 통해 다음과 같은 효과를 기대한다:
 
 ## 2.1 후보 도구 비교 (GitHub Actions / GitLab CI / Jenkins)
 
-
 도구 | 장점 | 단점
 -- | -- | --
 GitHub Actions | GitHub 저장소와 기본 연동, 설정이 간단함, 러닝커브 낮음, 커뮤니티 활발 | 고급 파이프라인 제어는 제한적
@@ -62,8 +61,7 @@ Jenkins | 오픈소스 CI의 대표주자, 자유도와 유연성 최고 | 설�
 ---
 
 ### 3.1.1 CI 파이프라인 다이어그램
-
-![youtil-ci](https://github.com/user-attachments/assets/f4f8c5ff-bbf5-4e0f-9e93-3a5c1357c377)
+![cici](https://github.com/user-attachments/assets/317e39ec-3dee-4b1c-8614-1a8f6e977295)
 
 ## 3.2 브랜치 전략
 
@@ -112,25 +110,7 @@ CI 파이프라인은 Git 브랜치 전략과 밀접하게 연결되어 있으�
 
 # 4. CI 결과 활용 방안
 
-## 4.1 빌드 결과 확인 방식
-
-GitHub Actions를 기반으로 구성된 CI 파이프라인은 다음과 같은 경로를 통해 **빌드, 테스트, 분석 결과를 확인**할 수 있다:
-
-- **GitHub UI 상 Workflows 탭**
-    
-    Pull Request 또는 커밋 상세 페이지에서 실행된 CI의 로그 확인 가능
-    
-    → 단계별 성공/실패 여부, 콘솔 출력, 테스트 리포트 확인
-    
-- **워크플로우 콘솔 로그**
-    
-    각 job에 대해 출력된 표준 로그를 실시간으로 확인 가능하며, 오류 발생 위치까지 추적 가능
-    
-- **PR 주석 / 상태 표시**
-    
-    PR 상단에서 CI 성공 여부가 아이콘(✓/✗)으로 표시되며, 클릭 시 상세 로그로 이동 가능
-
-## 4.2 실패 시 알림
+## 4.1 실패 시 알림
 
 CI 실패 상황에서는 다음과 같은 방식으로 즉각적인 피드백이 가능하도록 설정할 수 있다:
 
@@ -150,21 +130,18 @@ CI 실패 상황에서는 다음과 같은 방식으로 즉각적인 피드백�
 > 📌 CI 실패 시 즉시 감지 → 수정 → 재실행 → 머지 승인이라는 자연스러운 피드백 루프를 구축
 >
 
-## 4.3 빌드 배지 표시
+## 4.2 빌드 배지 표시
 
-CI 파이프라인의 실행 상태를 **프로젝트의 README 파일에 배지 형태로 시각화**
+CI 파이프라인의 실행 상태를 **프로젝트의 README 파일 상단에 배지 형태로 시각화**하면 외부 기여자나 팀원이
 
-이는 외부 기여자나 팀원들이 빌드 상태를 빠르게 인지하는 데 도움
+**현재 빌드 상태를 직관적으로 파악**할 수 있다.
 
-- **GitHub Actions 빌드 배지**
+### ✅ GitHub Actions 빌드 배지 구성
 
-> ✅ 파일명(frontend-ci.yml, backend-ci.yml, ai-ci.yml)은 실제 .github/workflows/ 경로의 파일명과 일치해야 함
-> 
-> 
-> ✅ 사용자명 / 레포명 경로는 자신의 GitHub 계정 및 저장소 이름으로 바꿔야 함
->
+- **파일명**: `.github/workflows/` 경로의 **워크플로우 파일명**과 반드시 일치해야 함 (`frontend-ci.yml` 등)
+- **사용자명/레포명**: 자신의 GitHub 계정 이름과 저장소 이름으로 교체 필요
 
-- **적용 예 (README 상단)**:
+### 📄 적용 예 (README 상단 삽입 코드)
 
 ```markdown
 # YouTIL 프로젝트
@@ -173,15 +150,13 @@ CI 파이프라인의 실행 상태를 **프로젝트의 README 파일에 배지
 ![Backend CI](https://github.com/100-hours-a-week/1-team-YouTIL-be/actions/workflows/backend-ci.yml/badge.svg)
 ![AI CI](https://github.com/100-hours-a-week/1-team-YouTIL-ai/actions/workflows/ai-ci.yml/badge.svg)
 ```
-
 - **결과 화면**
 
-✅ Frontend CI | ✅ Backend CI | ✅ AI CI
+✅ Frontend CI | ❌ Backend CI | ✅ AI CI
 -- | -- | --
-성공 상태가 초록색, 실패 시 빨간색으로 자동 표시됨 |   |  
+성공 시 초록색 | 실패 시 빨간색으로 표시됨 | 실시간 상태 반영됨
 
-
-## 4.4 향후 확장 계획
+# 5. 향후 확장 계획
 
 CI 구축 이후, 다음 단계로 **지속적 배포(CD)**로의 확장이 가능
 
