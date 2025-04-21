@@ -7,7 +7,6 @@
 | **배포 경로** | `/var/www/youtil-fe` |
 | **백업 경로** | `/var/www/youtil-fe-backup-<timestamp>` |
 | **헬스체크 URL** | [`https://youtil.co.kr/`](https://youtil.co.kr/) |
-| **웹서버** | Nginx (`nginx -s reload` 사용) |
 
 ---
 
