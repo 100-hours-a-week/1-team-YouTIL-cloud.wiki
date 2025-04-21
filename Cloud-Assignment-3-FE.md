@@ -133,7 +133,7 @@ echo "[`date '+%F %T'`] ⚠️ 롤백 수행됨 → $BACKUP_DIR 복원" >> "$LOG
 
 ### 7. GitHub Actions CD(`frontend-cd.yml`)
 
-```bash
+```YAML
 name: Frontend CD
 
 on:
