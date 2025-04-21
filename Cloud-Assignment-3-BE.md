@@ -7,8 +7,7 @@
 배포 경로 | /home/ubuntu/youtil-be-deploy
 백업 파일 | app-<timestamp>.jar
 실행 명령 | nohup java -jar app.jar > app.log 2>&1 &
-헬스체크 URL | http://localhost:8080/actuator/health (status: "UP")
-
+헬스체크 URL | https://api.youtil.co.kr/api/docs
 ---
 
 ### 2. 배포 스크립트 실행
@@ -173,7 +172,7 @@ jobs:
 
       - name: Health check
         id: healthcheck
-        run: curl -f http://api.youtil.co.kr/actuator/health
+        run: curl -f https://api.youtil.co.kr/api/docs
 
       - name: Rollback if healthcheck fails
         if: failure() && steps.healthcheck.outcome == 'failure'
