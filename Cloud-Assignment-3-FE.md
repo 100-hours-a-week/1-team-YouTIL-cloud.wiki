@@ -129,3 +129,75 @@ nginx -s reload
 
 echo "[`date '+%F %T'`] ⚠️ 롤백 수행됨 → $BACKUP_DIR 복원" >> "$LOG_FILE"
 ```
+---
+
+### 7. GitHub Actions CD(`frontend-cd.yml`)
+
+```bash
+name: Frontend CD
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy:
+    name: Deploy Frontend to GCP
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build frontend
+        run: |
+          npm run build
+          npm run export
+
+      - name: Upload build files via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          source: "out/*"
+          target: "/home/ubuntu/youtil-fe-deploy/out"
+          strip_components: 1
+
+      - name: Execute remote deploy script
+        id: deploy
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: |
+            bash /home/ubuntu/youtil-fe-deploy/start.sh
+
+      - name: Health check
+        id: healthcheck
+        run: |
+          curl -f https://youtil.co.kr
+
+      - name: Auto rollback if healthcheck fails
+        if: failure() && steps.healthcheck.outcome == 'failure'
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: |
+            echo "[ROLLBACK] Healthcheck failed. Attempting rollback..."
+            LATEST_BACKUP=$(ls -td /var/www/youtil-fe-backup-* | head -n1)
+            TIMESTAMP=$(basename $LATEST_BACKUP | cut -d'-' -f5,6)
+            bash /home/ubuntu/youtil-fe-deploy/rollback.sh $TIMESTAMP
+```
