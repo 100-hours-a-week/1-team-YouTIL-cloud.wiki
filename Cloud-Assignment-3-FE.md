@@ -1,15 +1,5 @@
 ### **1. 개요**
 
-항목 | 내용
--- | --
-빌드 산출물 | out/ (Next.js 정적 파일)
-배포 대상 서버 | GCP CPU 인스턴스
-배포 경로 | /var/www/youtil-fe
-백업 경로 | /var/www/youtil-fe-backup-<timestamp>
-헬스체크 URL | https://youtil.co.kr
-웹서버 | Nginx (nginx -s reload 사용)
-
-
 | 항목 | 내용 |
 | --- | --- |
 | **빌드 산출물** | `out/` (Next.js 정적 파일) |
