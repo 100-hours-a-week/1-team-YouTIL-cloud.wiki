@@ -46,12 +46,14 @@ Jenkins + CD 플러그인 | 매우 유연한 커스텀 가능, 복잡한 배포 
 
 ## 2.2 최종 도구 선정 및 선정 이유
 
-- **GitHub Actions 기반으로 CD 설계**
+- **최종 선정 도구** - **GitHub Actions**
+
+- **선정 이유**
     - 이미 CI를 GitHub Actions로 구성했으므로 **연속성 유지**
-    - 추가 비용/서버 구축 부담 없이 빠르게 CD 구축 가능
+    - 추가 비용/서버 구축 부담 없이 **빠르게 CD 구축** 가능
     - 작은 트래픽, 단일 인스턴스 구조에는 충분한 기능 제공
-- GitHub Secrets 활용 → **GCP 서버 SSH 접근, SCP 파일 전송, 배포 스크립트 실행까지 자동화 가능**
-- 추후 Kubernetes 전환 시 ArgoCD로 확장 가능성도 열어둠
+    - GitHub Secrets 활용 → **GCP 서버 SSH 접근, SCP 파일 전송, 배포 스크립트 실행까지 자동화 가능**
+    - 추후 Kubernetes 전환 시 **ArgoCD로 확장 가능성**도 열어둠
 
 # 3. CD 파이프라인 설계 및 명세
 
