@@ -114,10 +114,9 @@ YouTIL 서비스는 커뮤니티와 AI 기능이 융합된 구조로, 서비스 
 
 영역 | 목표 | 상세 내용
 -- | -- | --
-프론트엔드 | 정적 파일 배포 간 끊김 방지 | Nginx 설정을 이용한 Blue-Green 디렉토리 구조 구성
-(예: /current, /next) |   |  
-백엔드 | Spring Boot 재배포 시 무중단 | - 기존 프로세스 PID 추적- SIGTERM → graceful shutdown → 새 프로세스 실행 순서 제어- systemd 또는 PM2 대체 도구 고려
-인공지능 | 배포 위험도 완화 | - Canary 배포: 신규 버전으로 일부 트래픽만 전달하여 안정성 검증- Shadow Traffic 테스트 후 점진 전환- 다중 프로세스 기반의 A/B 운영 고려
+프론트엔드 | 정적 파일 배포 간 끊김 방지 | Nginx 설정을 이용한 Blue-Green 디렉토리 구조 구성(예: /current, /next) |
+백엔드 | Spring Boot 재배포 시 무중단 | - 기존 프로세스 PID 추적- SIGTERM → graceful shutdown → 새 프로세스 실행 순서 제어- systemd 또는 PM2 대체 도구 고려 |
+인공지능 | 배포 위험도 완화 | - Canary 배포: 신규 버전으로 일부 트래픽만 전달하여 안정성 검증- Shadow Traffic 테스트 후 점진 전환- 다중 프로세스 기반의 A/B 운영 고려 |
 
 > 💡 Blue-Green + Canary 조합으로 안정성과 유연성을 모두 확보하는 구조가 장기적으로 이상적
 > 
