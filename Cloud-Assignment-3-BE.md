@@ -11,18 +11,7 @@
 
 ---
 
-### 2. 파일 전송 방식
-
-- GitHub Actions에서 [`[appleboy/scp-action](https://github.com/appleboy/scp-action)`](https://github.com/appleboy/scp-action)을 사용하여 `.jar` 파일을 GCP 서버로 전송한다.
-- 전송 대상 디렉토리:
-
-```swift
-/home/ubuntu/youtil-be-deploy
-```
-
----
-
-### 3. 배포 스크립트 실행
+### 2. 배포 스크립트 실행
 
 1. 전송된 `.jar`파일을 `/home/ubuntu/youtil-be-deploy` 디렉토리에 초치
 2. 기존 Java 프로세스 종료 (`pkill -f 'java -jar'`)
@@ -47,7 +36,7 @@
 
 ---
 
-### 4. 배포 후 헬스 체크
+### 3. 배포 후 헬스 체크
 
 - 다음 명령을 통해 서비스 정상 여부를 확인한다:
     
@@ -60,9 +49,9 @@
 
 ---
 
-### 5. 롤백 전략
+### 4. 롤백 전략
 
-### 5.1 자동 백업 ( 배포 전 )
+### 4.1 자동 백업 ( 배포 전 )
 
 - `.jar`파일을 timestamp기본으로 백업:
     
@@ -71,7 +60,7 @@
     ```
     
 
-### 5.2 롤백 실행 방법
+### 4.2 롤백 실행 방법
 
 - 이전 백업된 `.jar`파일을 복원하고, `start.sh`를 다시 실행:
     
@@ -81,7 +70,7 @@
     ```
     
 
-### 6. `start.sh`
+### 5. `start.sh`
 
 ```bash
 #!/bin/bash
@@ -103,7 +92,7 @@ nohup java -jar "$JAR_FILE" > "$APP_DIR/app.log" 2>&1 &
 echo "[`date '+%F %T'`] ✅ 백엔드 배포 완료" >> "$LOG_FILE"
 ```
 
-### 7. `rollback.sh`
+### 6. `rollback.sh`
 
 ```bash
 #!/bin/bash
