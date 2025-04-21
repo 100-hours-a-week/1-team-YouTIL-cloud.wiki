@@ -4,7 +4,7 @@
 ## ☁️ Cloud Home
 - [Home](./Home)
 
-## 1단계: Big Bang
+## 1. Big Bang
 
 - 🔧 [설계 문서 보기](./Cloud-Assignment-1)
 - ⚡ [프론트엔드 배포](./Cloud-Assignment-1-FE)
@@ -13,7 +13,7 @@
 
 ---
 
-## 2단계: CI
+## 2. CI
 
 - 🔧 [설계 문서 보기](./Cloud-Assignment-2)
 - ⚡ [프론트엔드 CI](./Cloud-Assignment-2-FE)
@@ -22,7 +22,7 @@
 
 ---
 
-## 3단계: CD
+## 3. CD
 
 - 🔧 [설계 문서 보기](./Cloud-Assignment-3)
 - ⚡ [프론트엔드 CD](./Cloud-Assignment-3-FE)
@@ -31,12 +31,12 @@
 
 ---
 
-## 4단계: Docker
+## 4. Docker
 
 ---
 
-## 5단계: Kubeadm
+## 5. Kubeadm
 
 ---
 
-## 6단계: Kubernetes
+## 6. Kubernetes
