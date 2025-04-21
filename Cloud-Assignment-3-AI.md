@@ -153,8 +153,7 @@ echo "[`date '+%F %T'`] ⚠️ AI 서버 롤백 수행됨 → $WHL_FILE 복원" 
 ### 7. Github Actions CD(`ai-cd.yml`)
 
 ```yaml
-name: AI CD (with rollback)
-
+name: AI CD
 on:
   push:
     branches:
