@@ -73,20 +73,9 @@ Jenkins + CD 플러그인 | 매우 유연한 커스텀 가능, 복잡한 배포 
 단계 | 프론트엔드 (Next.js) | 백엔드 (Spring Boot) | 인공지능 (FastAPI)
 -- | -- | -- | --
 배포 대상 | GCP CPU 인스턴스 (/var/www/frontend) | GCP CPU 인스턴스 (/opt/backend) | GCP GPU 인스턴스 (/opt/ai)
-배포 방식 | CI에서 scp로 정적 파일 전송 ⇒ Nginx 재시작 | CI에서 scp로 .jar 전송 |  
-⇒ GCP에서 start.sh 실행 (nohup으로 실행) | CI에서 scp 로 .whl 전송 |   |  
-⇒ GCP에서 start.sh 실행 (nohup으로 실행) |   |   |  
-배포 후 검증 | curl -f <http://youtil.co.kr> |   |  
-요청 후 200 OK 응답 확인 | curl -f <http://api.youtil.co.kr/api/docs> |   |  
-요청 후 200 OK 응답 확인 | curl -f <http://ai.youtil.co.kr/api/docs> |   |  
-요청 후 200 OK 응답 확인 |   |   |  
-롤백 전략 | 이전 out/ 디렉토리 보관 |   |  
-⇒ 정적 파일 전환 | 이전 .jar 보관 |   |  
-⇒ 복원 및 start.sh 재실행 | 이전 .whl 보관 |   |  
-⇒ 복원 및 start.sh 재실행 |   |   |  
-
-
-<!-- notionvc: 8a7cc2c3-811d-415f-a5aa-c1a1009863b6 -->
+배포 방식 | CI에서 scp로 정적 파일 전송 ⇒ Nginx 재시작 | CI에서 scp로 .jar 전송 ⇒ GCP에서 start.sh 실행 (nohup으로 실행) | CI에서 scp 로 .whl 전송 ⇒ GCP에서start.sh 실행 (nohup으로 실행) |
+배포 후 검증 | curl -f <http://youtil.co.kr> 요청 후 200 OK 응답 확인 | curl -f <http://api.youtil.co.kr/api/docs> 요청 후 200 OK 응답 확인 | curl -f <http://ai.youtil.co.kr/api/docs> 요청 후 200 OK 응답 확인 |
+롤백 전략 | 이전 out/ 디렉토리 보관 ⇒ 정적 파일 전환 | 이전 .jar 보관 ⇒ 복원 및 start.sh 재실행 | 이전 .whl 보관 ⇒ 복원 및 start.sh 재실행 |
 
 ---
 
