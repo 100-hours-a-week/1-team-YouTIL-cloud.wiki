@@ -44,7 +44,6 @@
     echo "[`date '+%F %T'`] ✅ AI 서버 배포 완료" >> /var/log/deploy.log
     ```
     
-
 ---
 
 ### 3. 배포 후 헬스 체크
@@ -72,7 +71,8 @@
     mkdir -p backup-$(date +%Y%m%d%H%M)
     cp *.whl backup-$(date +%Y%m%d%H%M)/
     ```
-    
+
+--- 
 
 ### 4.2 롤백 실행 방법
 
@@ -81,8 +81,7 @@
     ```bash
     pip install --force-reinstall backup-<timestamp>/*.whl
     bash start.sh
-    ```
-    
+    ``` 
 
 ---
 
@@ -148,6 +147,8 @@ nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > "$APP_DIR/ai.log" 2>&1 &
 
 echo "[`date '+%F %T'`] ⚠️ AI 서버 롤백 수행됨 → $WHL_FILE 복원" >> "$LOG_FILE"
 ```
+
+---
 
 ### 7. Github Actions CD(`ai-cd.yml`)
 
