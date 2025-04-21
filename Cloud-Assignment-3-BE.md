@@ -8,6 +8,7 @@
 백업 파일 | app-<timestamp>.jar
 실행 명령 | nohup java -jar app.jar > app.log 2>&1 &
 헬스체크 URL | https://api.youtil.co.kr/api/docs
+
 ---
 
 ### 2. 배포 스크립트 실행
@@ -32,7 +33,6 @@
     echo "[`date '+%F %T'`] ✅ 백엔드 배포 완료" >> /var/log/deploy.log
     ```
     
-
 ---
 
 ### 3. 배포 후 헬스 체크
@@ -57,7 +57,8 @@
     ```bash
     cp app.jar app-$(date +%Y%m%d%H%M).jar
     ```
-    
+
+---    
 
 ### 4.2 롤백 실행 방법
 
@@ -67,7 +68,8 @@
     cp app-<timestamp>.jar app.jar
     bash start.sh
     ```
-    
+
+--- 
 
 ### 5. 배포 스크립트(`start.sh`)
 
@@ -90,6 +92,8 @@ nohup java -jar "$JAR_FILE" > "$APP_DIR/app.log" 2>&1 &
 
 echo "[`date '+%F %T'`] ✅ 백엔드 배포 완료" >> "$LOG_FILE"
 ```
+
+---
 
 ### 6. 롤백 스크립트(`rollback.sh`)
 
@@ -123,6 +127,8 @@ nohup java -jar "$APP_DIR/app.jar" > "$APP_DIR/app.log" 2>&1 &
 
 echo "[`date '+%F %T'`] ⚠️ 백엔드 롤백 수행됨 → $BACKUP_FILE 복원" >> "$LOG_FILE"
 ```
+
+---
 
 ### 7. Github Actions CD(`backend-cd.yml`)
 
