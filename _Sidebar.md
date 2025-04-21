@@ -31,12 +31,12 @@
 
 ---
 
-## 4단계: Docker 컨테이너화 배포
+## 4단계: Docker
 
 ---
 
-## 5단계: Kubeadm 오케스트레이션
+## 5단계: Kubeadm
 
 ---
 
-## 6단계: Kubernetes(AWS ECS or EKS)기반 배포 자동화
+## 6단계: Kubernetes(AWS ECS or EKS)
