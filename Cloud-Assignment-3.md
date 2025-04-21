@@ -69,6 +69,7 @@ Jenkins + CD 플러그인 | 매우 유연한 커스텀 가능, 복잡한 배포 
 
 ## 3.1 CD 파이프라인 개요
 
+
 단계 | 프론트엔드 (Next.js) | 백엔드 (Spring Boot) | 인공지능 (FastAPI)
 -- | -- | -- | --
 배포 대상 | GCP CPU 인스턴스 (/var/www/frontend) | GCP CPU 인스턴스 (/opt/backend) | GCP GPU 인스턴스 (/opt/ai)
@@ -83,6 +84,9 @@ Jenkins + CD 플러그인 | 매우 유연한 커스텀 가능, 복잡한 배포 
 ⇒ 정적 파일 전환 | 이전 .jar 보관 |   |  
 ⇒ 복원 및 start.sh 재실행 | 이전 .whl 보관 |   |  
 ⇒ 복원 및 start.sh 재실행 |   |   |  
+
+
+<!-- notionvc: 8a7cc2c3-811d-415f-a5aa-c1a1009863b6 -->
 
 ---
 
