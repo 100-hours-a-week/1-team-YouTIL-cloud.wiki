@@ -70,7 +70,7 @@
     ```
     
 
-### 5. `start.sh`
+### 5. 배포 스크립트(`start.sh`)
 
 ```bash
 #!/bin/bash
@@ -92,7 +92,7 @@ nohup java -jar "$JAR_FILE" > "$APP_DIR/app.log" 2>&1 &
 echo "[`date '+%F %T'`] ✅ 백엔드 배포 완료" >> "$LOG_FILE"
 ```
 
-### 6. `rollback.sh`
+### 6. 롤백 스크립트(`rollback.sh`)
 
 ```bash
 #!/bin/bash
@@ -123,4 +123,68 @@ echo "[INFO] 롤백 버전 실행"
 nohup java -jar "$APP_DIR/app.jar" > "$APP_DIR/app.log" 2>&1 &
 
 echo "[`date '+%F %T'`] ⚠️ 백엔드 롤백 수행됨 → $BACKUP_FILE 복원" >> "$LOG_FILE"
+```
+
+### 7. Github Actions CD(`backend-cd.yml`)
+
+```yaml
+name: Backend CD (with rollback)
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-backend:
+    runs-on: ubuntu-latest
+    name: Deploy Backend
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Build with Gradle
+        run: ./gradlew clean build
+
+      - name: Upload JAR via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          source: "build/libs/*.jar"
+          target: "/home/ubuntu/youtil-be-deploy"
+
+      - name: Run start.sh remotely
+        id: deploy
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: bash /home/ubuntu/youtil-be-deploy/start.sh
+
+      - name: Health check
+        id: healthcheck
+        run: curl -f http://api.youtil.co.kr/actuator/health
+
+      - name: Rollback if healthcheck fails
+        if: failure() && steps.healthcheck.outcome == 'failure'
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: |
+            echo "[ROLLBACK] Healthcheck failed. Rolling back..."
+            LATEST=$(ls -1t /home/ubuntu/youtil-be-deploy/app-*.jar | head -n 1)
+            TIMESTAMP=$(basename $LATEST | sed 's/app-\(.*\)\.jar/\1/')
+            bash /home/ubuntu/youtil-be-deploy/rollback.sh $TIMESTAMP
 ```
