@@ -87,7 +87,7 @@
 
 ---
 
-### 5. `start.sh` (AI 서버 배포 스크립트)
+### 5. 배포 스크립트(`start.sh`)
 
 ```bash
 #!/bin/bash
@@ -116,7 +116,7 @@ echo "[`date '+%F %T'`] ✅ AI 서버 배포 완료" >> "$LOG_FILE"
 
 ---
 
-### 6. `rollback.sh` (AI 서버 롤백 스크립트)
+### 6. 롤백 스크립트(`rollback.sh`)
 
 ```bash
 #!/bin/bash
@@ -148,4 +148,70 @@ echo "[INFO] 롤백 버전 실행"
 nohup uvicorn app.main:app --host 0.0.0.0 --port 8000 > "$APP_DIR/ai.log" 2>&1 &
 
 echo "[`date '+%F %T'`] ⚠️ AI 서버 롤백 수행됨 → $WHL_FILE 복원" >> "$LOG_FILE"
+```
+
+### 7. Github Actions CD(`ai-cd.yml`)
+
+```yaml
+name: AI CD (with rollback)
+
+on:
+  push:
+    branches:
+      - dev
+
+jobs:
+  deploy-ai:
+    runs-on: ubuntu-latest
+    name: Deploy AI Server
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Install Poetry
+        run: curl -sSL https://install.python-poetry.org | python3 -
+
+      - name: Build Wheel
+        run: poetry build
+
+      - name: Upload Wheel via SCP
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.GCP_GPU_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          source: "dist/*.whl"
+          target: "/home/ubuntu/youtil-ai"
+
+      - name: Run start.sh remotely
+        id: deploy
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_GPU_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: bash /home/ubuntu/youtil-ai/start.sh
+
+      - name: Health check
+        id: healthcheck
+        run: curl -f http://ai.youtil.co.kr/health
+
+      - name: Rollback if healthcheck fails
+        if: failure() && steps.healthcheck.outcome == 'failure'
+        uses: appleboy/ssh-action@v0.1.10
+        with:
+          host: ${{ secrets.GCP_GPU_HOST }}
+          username: ${{ secrets.GCP_USER }}
+          key: ${{ secrets.GCP_SSH_KEY }}
+          script: |
+            echo "[ROLLBACK] AI 서버 헬스체크 실패. 롤백 중..."
+            LATEST=$(ls -td /home/ubuntu/youtil-ai/backup-* | head -n1)
+            TIMESTAMP=$(basename $LATEST | cut -d'-' -f2)
+            bash /home/ubuntu/youtil-ai/rollback.sh $TIMESTAMP
 ```
