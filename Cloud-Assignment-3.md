@@ -96,11 +96,11 @@ Jenkins + CD 플러그인 | 매우 유연한 커스텀 가능, 복잡한 배포 
 > 모든 배포는 **CI(Build/Test)**가 성공한 경우에만 트리거되며, 빌드 실패 시 CD는 실행되지 않는다.
 >
 
-### 3.3.2 프론트엔드 CD
+### 3.3.2 [프론트엔드 CD](./Cloud-Assignment-3-FE)
 
-### 3.3.3 벡엔드 CI
+### 3.3.3 [벡엔드 CD](./Cloud-Assignment-3-BE)
 
-### 3.3.4 인공지능 CI
+### 3.3.4 [인공지능 CD](./Cloud-Assignment-3-AI)
 
 ---
 
