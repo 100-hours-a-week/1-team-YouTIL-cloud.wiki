@@ -212,8 +212,8 @@ youtil-db-dev | AWS | EC2 (t3.small) | youtil-mysql-dev (MySQL), youtil-redis-de
 
 ## **5. 기술 구성 및 배포 전략**
 
-### 5.1 프론트엔드
+### 5.1 [프론트엔드](./Cloud-Assignment-4-FE)
 
-### 5.2 백엔드
+### 5.2 [백엔드](./Cloud-Assignment-4-BE)
 
-### 5.3 인공지능
+### 5.3 [인공지능](./Cloud-Assignment-4-AI)
