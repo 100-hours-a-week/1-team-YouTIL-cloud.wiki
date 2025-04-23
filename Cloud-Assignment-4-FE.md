@@ -27,6 +27,8 @@ API_BASE_URL=https://prod-api.youtil.co.kr
 NODE_ENV=prod or dev
 ```
 
+---
+
 ### 3. Dockerfile
 
 ```bash
@@ -48,9 +50,13 @@ EXPOSE 3000
 CMD ["yarn", "start"]
 ```
 
+---
+
 ### 4. CI/CD 파이프라인
 
-![image.png](attachment:323e4866-2a08-4954-9090-cf8bdf20ca69:image.png)
+![fecicd](https://github.com/user-attachments/assets/b257fcb8-7683-4006-91a9-120b56130f94)
+
+---
 
 ### 5. GitHub Actions 스크립트
 
