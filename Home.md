@@ -10,3 +10,5 @@
 ### 2단계: [CI(지속적 통합) 파이프라인 구축](./Cloud-Assignment-2)
 
 ### 3단계: [CD(지속적 배포) 파이프라인 구축](./Cloud-Assignment-3)
+
+### 4단계: [Docker 컨테이너화 배포](./Cloud-Assignment-4)
