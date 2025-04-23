@@ -208,8 +208,7 @@ youtil-interview-prod | GCP | GCE(n1-standard-4) | youtil-interview-prod (FastAP
 -- | -- | -- | --
 youtil-web-dev | AWS | EC2 (t3.medium) | youtil-fe-dev (Next.js)
 youtil-server-dev | AWS | EC2 (t3.medium) | youtil-be-dev (Spring Boot)
-youtil-db-dev | AWS | EC2 (t3.small) | youtil-mysql-dev (MySQL)
-youtil-redis-dev (Redis) |   |   |  
+youtil-db-dev | AWS | EC2 (t3.small) | youtil-mysql-dev (MySQL), youtil-redis-dev (Redis)
 
 ## **5. 기술 구성 및 배포 전략**
 
