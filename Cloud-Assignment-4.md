@@ -95,15 +95,11 @@ Docker로 Node.js 런타임과 의존성을 일관되게 패키징하여, 로컬
 
 정적 빌드 또는 SSR 서버를 이미지 단위로 관리하여, 빠른 재배포 및 버전 통제가 가능하다.
 
----
-
 - **백엔드 (Spring Boot)**
 
 Docker로 Java 버전과 빌드 환경을 고정하여, 환경 차이로 인한 실행 오류를 예방할 수 있다.
 
 jar 파일을 이미지에 포함해 배포를 표준화하고, 빠른 롤백 및 재현 가능한 운영을 지원한다.
-
----
 
 - **인공지능 서버 (FastAPI)**
 
@@ -128,6 +124,8 @@ DB 데이터의 영속성과 백업/복구 측면에서 AWS RDS 관리형 서비
 ### 3.1 메인 서버
 ![main_server](https://github.com/user-attachments/assets/c38af260-1bfa-4419-9c4d-e84b628b002b)
 
+---
+
 ### 3.2 AI 서버
 ![ai_server](https://github.com/user-attachments/assets/d0436806-d537-4665-b32e-26847c9c4cf3)
 
@@ -138,6 +136,8 @@ DB 데이터의 영속성과 백업/복구 측면에서 AWS RDS 관리형 서비
 ### **4.1 이미지 빌드 전략**
 
 Dockerfile을 통해 각 서비스별 실행 환경을 정의하고, Github Actions CI 환경에서 이를 자동 빌드하여 Docker 이미지를 생성한다.
+
+---
 
 ### **4.1.1** Dockerfile 작성 규칙
 
@@ -156,6 +156,8 @@ Dockerfile을 통해 각 서비스별 실행 환경을 정의하고, Github Acti
 6. **ENTRYPOINT로 실행 명령 고정**
     - 예: `ENTRYPOINT ["java", "-jar", "app.jar"]`
 
+---
+
 ### **4.1.2** 태그 관리 정책
 
 - `latest`: 기본 개발 브랜치 (e.g., `main`)에서 빌드 시 할당
@@ -163,6 +165,8 @@ Dockerfile을 통해 각 서비스별 실행 환경을 정의하고, Github Acti
 - `commit-{short_sha}`: 디버깅 또는 롤백 용도로 커밋 단위 태그 활용
 
 이렇게 함으로써 `latest`로 간편 배포하고, 문제가 생겼을 때는 특정 태그로 빠르게 롤백 가능하다.
+
+---
 
 ### **4.2 이미지 저장소 전략**
 
@@ -181,6 +185,8 @@ GHCR (GitHub Container Registry) | 보조 저장소 또는 테스트 용도 | Gi
 > 
 > **AI 서버는 GCP GPU 인스턴스에서 운영되므로 GCP Artifact Registry에 별도로 관리**하는 방안을 채택한다.
 >
+
+---
 
 ### **4.3 리소스 사용 전략**
 
@@ -204,6 +210,8 @@ youtil-web-dev | AWS | EC2 (t3.medium) | youtil-fe-dev (Next.js)
 youtil-server-dev | AWS | EC2 (t3.medium) | youtil-be-dev (Spring Boot)
 youtil-db-dev | AWS | EC2 (t3.small) | youtil-mysql-dev (MySQL)
 youtil-redis-dev (Redis) |   |   |  
+
+---
 
 ## **5. 기술 구성 및 배포 전략**
 
