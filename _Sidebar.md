@@ -42,6 +42,8 @@
 
 ## 5. Kubeadm
 
+- 🔧 [설계 문서 보기](./Cloud-Assignment-5)
+
 ---
 
 ## 6. Kubernetes
