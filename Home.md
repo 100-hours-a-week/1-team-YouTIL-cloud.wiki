@@ -12,3 +12,5 @@
 ### 3단계: [CD(지속적 배포) 파이프라인 구축](./Cloud-Assignment-3)
 
 ### 4단계: [Docker 컨테이너화 배포](./Cloud-Assignment-4)
+
+### 5단계: [Kubeadm 오케스트레이션](./Cloud-Assignment-5)
