@@ -122,7 +122,7 @@ DB 데이터의 영속성과 백업/복구 측면에서 AWS RDS 관리형 서비
 ## **3. 시스템 구성도**
 
 ### 3.1 메인 서버
-![main_server](https://github.com/user-attachments/assets/c38af260-1bfa-4419-9c4d-e84b628b002b)
+![main-docker](https://github.com/user-attachments/assets/d4ad042d-3267-49c0-9bad-e918c0e75b9f)
 
 ---
 
