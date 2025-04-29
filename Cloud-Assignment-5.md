@@ -87,7 +87,18 @@ YouTIL은 단순 테스트 환경이 아니라, 실제 운영 환경에서 **다
 
 # 3. kubeadm 클러스터 설계
 
-## 3.1 클러스터 구성
+## 3.1 아키텍처 다이어그램
+
+### 3.1.1 메인
+![mainac](https://github.com/user-attachments/assets/b5afcf37-f41f-4586-9ac7-1889baa5bbd7)
+
+### 3.1.2 CI/CD
+![cicdac](https://github.com/user-attachments/assets/cb24653c-87cc-4517-8250-433c8c30e3db)
+
+### 3.1.3 모니터링
+![moniac](https://github.com/user-attachments/assets/052c4585-30ff-45db-83f2-0ef6f453768f)
+
+## 3.2 클러스터 구성
 
 역할 | 노드 수 | 설명 | 사양
 -- | -- | -- | --
@@ -95,7 +106,7 @@ Master | 1대 | 클러스터 제어 및 스케줄링 담당 (API 서버, etcd, �
 Worker | 1대 | 백엔드(서비스 API) 컨테이너 실행 | e2-medium (2vCPU, 4GB)
 GPU 워커 | 1대 | AI 서버 (GPU 모델 추론 전용) | g2-standard-8 (8vCPU, 32GB, 1GPU)
 
-## 3.2 네트워크 및 통신
+## 3.3 네트워크 및 통신
 
 - Pod 네트워크 플러그인(CNI): **Calico** (네트워크 정책 적용 가능)
 - 외부 트래픽 진입: **Nginx Ingress Controller로 외부 트래픽 라우팅**
@@ -104,7 +115,7 @@ GPU 워커 | 1대 | AI 서버 (GPU 모델 추론 전용) | g2-standard-8 (8vCPU,
 
 ---
 
-## 3.3 서비스 배포 및 스케일 전략
+## 3.4 서비스 배포 및 스케일 전략
 
 서비스 | 배포 단위 | 복제본 수 | 업데이트 방식 | 자가 복구
 -- | -- | -- | -- | --
