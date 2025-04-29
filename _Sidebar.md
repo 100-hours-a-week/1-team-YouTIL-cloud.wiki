@@ -47,3 +47,5 @@
 ---
 
 ## 6. Kubernetes
+
+- 🔧 [설계 문서 보기](./Cloud-Assignment-6)
