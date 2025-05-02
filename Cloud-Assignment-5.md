@@ -90,7 +90,7 @@ YouTIL은 단순 테스트 환경이 아니라, 실제 운영 환경에서 **다
 ### 3.1 아키텍처 다이어그램
 
 ### 3.1.1 메인
-![image](https://github.com/user-attachments/assets/b5f44450-0ba6-403d-b677-396f9d3dc38e)
+![image](https://github.com/user-attachments/assets/2d851885-2059-4fce-b60f-0239c814827e)
 
 #### 3.1.2 CI/CD
 ![cicdac](https://github.com/user-attachments/assets/cb24653c-87cc-4517-8250-433c8c30e3db)
