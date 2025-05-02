@@ -339,7 +339,25 @@ kubectl get nodes
 
 모든 노드의 `STATUS`가 `Ready`로 표시되면 클러스터 구성 성공
 
-# 7. 향후 확장 계획
+---
+## 7. 비용 계산
+
+구성 요소 | 단가 | 수량 예시 | 월간 비용(예상)
+-- | -- | -- | --
+EC2 Master Node (t3.medium) | 약 0.05 USD/hr | 1대 | 약 54,000원
+EC2 Worker Node (t3.medium) | 약 0.05 USD/hr × 2 | 2대 | 약 108,000원
+ALB (Application Load Balancer) | 기본 + LCU | 1개 | 약 50,000 ~ 80,000원
+NAT Gateway | 약 0.065 USD/hr + 트래픽 | 1개 | 약 130,000원 이상
+RDS (db.t3.medium) | 약 0.067 USD/hr | 1개 | 약 175,000원
+S3 + GitHub Actions 사용 아티팩트 | 약 10,000원 | 소량 |  
+CloudWatch / Prometheus + Grafana + Loki | 약 20,000 ~ 50,000원 | 로그/메트릭/모니터링 |  
+Route 53 | 약 1,200 ~ 2,000원 | 도메인 1개 + 호스팅 존 |  
+
+**총 예상 월 비용** : 약 **550,000 ~ 650,000원 / 월**
+
+---
+
+# 8. 향후 확장 계획
 
 - ArgoCD 도입 → GitOps 방식 자동 배포
 - Helm 차트 도입 → 반복 배포 간소화
