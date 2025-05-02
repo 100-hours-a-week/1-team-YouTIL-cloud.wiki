@@ -1,6 +1,6 @@
-# 1. 도입 배경 및 필요성
+## 1. 도입 배경 및 필요성
 
-## 1.1 도입의 필요성: **왜 4단계 Docker 단일 배포에서 확장해야 하는가?**
+### 1.1 도입의 필요성: **왜 4단계 Docker 단일 배포에서 확장해야 하는가?**
 
 YouTIL 프로젝트는 GitHub 커밋 기반의 TIL 자동 생성과 AI 기반의 면접 질문 추천 기능을 포함한 복합 구조의 개발자 중심 커뮤니티 플랫폼입니다. 프로젝트가 고도화되고 사용자 수가 증가함에 따라 기존의 Docker 단일 배포 방식에서는 다음과 같은 기술적·운영적 한계가 발생하게 되었습니다.
 
@@ -15,7 +15,7 @@ YouTIL 프로젝트는 GitHub 커밋 기반의 TIL 자동 생성과 AI 기반의
 
 ---
 
-## 1.2 4단계 → 5단계 전환의 필요성 요약
+### 1.2 4단계 → 5단계 전환의 필요성 요약
 
 항목 | 4단계: Docker 단일 배포 | 5단계: Kubeadm 오케스트레이션
 -- | -- | --
@@ -29,7 +29,7 @@ GPU 운영 | AI 서버 격리 불가, 리소스 낭비 | GPU 워커 노드 분�
 
 ---
 
-## 1.3 Kubeadm 도입의 이유: **왜 Kubeadm인가?**
+### 1.3 Kubeadm 도입의 이유: **왜 Kubeadm인가?**
 
 YouTIL은 단순 테스트 환경이 아니라, 실제 운영 환경에서 **다양한 자원 제어와 서비스 격리**가 필요한 구조입니다.
 
@@ -53,7 +53,7 @@ YouTIL은 단순 테스트 환경이 아니라, 실제 운영 환경에서 **다
 
 ---
 
-# 2. kubeadm 선택 이유
+## 2. kubeadm 선택 이유
 
 - **클라우드 벤더에 종속되지 않는 독립적 클러스터 구성 가능**
     
@@ -85,20 +85,20 @@ YouTIL은 단순 테스트 환경이 아니라, 실제 운영 환경에서 **다
 
 ---
 
-# 3. kubeadm 클러스터 설계
+## 3. kubeadm 클러스터 설계
 
-## 3.1 아키텍처 다이어그램
+### 3.1 아키텍처 다이어그램
 
 ### 3.1.1 메인
 ![mainac](https://github.com/user-attachments/assets/b5afcf37-f41f-4586-9ac7-1889baa5bbd7)
 
-### 3.1.2 CI/CD
+#### 3.1.2 CI/CD
 ![cicdac](https://github.com/user-attachments/assets/cb24653c-87cc-4517-8250-433c8c30e3db)
 
-### 3.1.3 모니터링
+#### 3.1.3 모니터링
 ![moniac](https://github.com/user-attachments/assets/052c4585-30ff-45db-83f2-0ef6f453768f)
 
-## 3.2 클러스터 구성
+### 3.2 클러스터 구성
 
 역할 | 노드 수 | 설명 | 사양
 -- | -- | -- | --
@@ -106,7 +106,7 @@ Master | 1대 | 클러스터 제어 및 스케줄링 담당 (API 서버, etcd, �
 Worker | 1대 | 백엔드(서비스 API) 컨테이너 실행 | e2-medium (2vCPU, 4GB)
 GPU 워커 | 1대 | AI 서버 (GPU 모델 추론 전용) | g2-standard-8 (8vCPU, 32GB, 1GPU)
 
-## 3.3 네트워크 및 통신
+### 3.3 네트워크 및 통신
 
 - Pod 네트워크 플러그인(CNI): **Calico** (네트워크 정책 적용 가능)
 - 외부 트래픽 진입: **Nginx Ingress Controller로 외부 트래픽 라우팅**
@@ -115,7 +115,7 @@ GPU 워커 | 1대 | AI 서버 (GPU 모델 추론 전용) | g2-standard-8 (8vCPU,
 
 ---
 
-## 3.4 서비스 배포 및 스케일 전략
+### 3.4 서비스 배포 및 스케일 전략
 
 서비스 | 배포 단위 | 복제본 수 | 업데이트 방식 | 자가 복구
 -- | -- | -- | -- | --
@@ -129,9 +129,9 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
 
 ---
 
-# 4. 운영 전략
+## 4. 운영 전략
 
-## 4.1 스케일링 전략
+### 4.1 스케일링 전략
 
 - **Horizontal Pod Autoscaler (HPA)** 적용
     
@@ -141,7 +141,7 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
 
 ---
 
-## 4.2 배포 전략
+### 4.2 배포 전략
 
 - **Rolling Update** 전략 적용
     
@@ -153,7 +153,7 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
     
 ---
 
-## 4.3 장애 복구(Self-healing)
+### 4.3 장애 복구(Self-healing)
 
 - **Pod 장애 발생 시 자동 재시작**
     
@@ -165,7 +165,7 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
 
 ---
 
-## 4.4 운영 자동화
+### 4.4 운영 자동화
 
 - **ArgoCD 사용 (GitOps 방식)**
     
@@ -189,9 +189,9 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
 
 ---
 
-# 5. 구축 절차 (기술 명세 포함)
+## 5. 구축 절차 (기술 명세 포함)
 
-## 5.1 Kubeadm 클러스터 구성 개요
+### 5.1 Kubeadm 클러스터 구성 개요
 
 ```bash
 [ GCP VM - Master Node ]
@@ -217,7 +217,7 @@ ai | Deployment + Service | 1 replica | Recreate | ✅
 
 ---
 
-## 5.2 주요 kubeadm 명령
+### 5.2 주요 kubeadm 명령
 
 ```bash
 # Master 초기화
@@ -229,7 +229,7 @@ sudo kubeadm join <MASTER_IP>:6443 --token <TOKEN> --discovery-token-ca-cert-has
 
 ---
 
-## 5.3 기술 요소 요약
+### 5.3 기술 요소 요약
 
 구성 요소 | 설정 내용
 -- | --
@@ -242,11 +242,11 @@ Pod 네트워크 CIDR | 192.168.0.0/16
 
 ---
 
-# 6. kubeadm 설치 절차
+## 6. kubeadm 설치 절차
 
 해당 절차는 kubeadm 기반 Kubernetes 클러스터의 **실습 가능한 설치 시퀀스**로, 실제 환경에 따라 단계를 순서대로 따라 실행
 
-## 6.1 설치 및 구성 절차 (모든 노드 공통)
+### 6.1 설치 및 구성 절차 (모든 노드 공통)
 
 ```bash
 # 1) 시스템 패키지 업데이트
@@ -279,7 +279,7 @@ sudo ufw allow 10250:10252/tcp # kubelet, controller
 
 ---
 
-## 6.2 Master 노드 초기화
+### 6.2 Master 노드 초기화
 
 ```bash
 sudo kubeadm init --pod-network-cidr=192.168.0.0/16
@@ -293,7 +293,7 @@ sudo kubeadm init --pod-network-cidr=192.168.0.0/16
 
 ---
 
-## 6.3 kubectl 환경 설정 (Master 노드)
+### 6.3 kubectl 환경 설정 (Master 노드)
 
 ```bash
 mkdir -p $HOME/.kube
@@ -303,7 +303,7 @@ sudo chown $(id -u):$(id -g) $HOME/.kube/config
 
 ---
 
-## 6.4 Calico 네트워크 플러그인 설치 (Master 노드)
+### 6.4 Calico 네트워크 플러그인 설치 (Master 노드)
 
 ```bash
 kubectl apply -f https://docs.projectcalico.org/manifests/calico.yaml
@@ -320,7 +320,7 @@ CoreDNS, Calico 등의 Pod가 모두 `Running` 상태여야함
 
 ---
 
-## 6.5 Worker 노드 클러스터 조인
+### 6.5 Worker 노드 클러스터 조인
 
 Worker 노드에서 Master에서 출력된 `kubeadm join` 명령어 실행
 
@@ -340,7 +340,7 @@ kubectl get nodes
 모든 노드의 `STATUS`가 `Ready`로 표시되면 클러스터 구성 성공
 
 ---
-## 7. 비용 계산
+### 7. 비용 계산
 
 구성 요소 | 단가 | 수량 예시 | 월간 비용(예상)
 -- | -- | -- | --
@@ -357,7 +357,7 @@ Route 53 | 약 1,200 ~ 2,000원 | 도메인 1개 + 호스팅 존 |  
 
 ---
 
-# 8. 향후 확장 계획
+## 8. 향후 확장 계획
 
 - ArgoCD 도입 → GitOps 방식 자동 배포
 - Helm 차트 도입 → 반복 배포 간소화
