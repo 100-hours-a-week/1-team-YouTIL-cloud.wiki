@@ -56,7 +56,7 @@ Dev/Prod 환경 분리 용이 | 네임스페이스, VPC, NodeGroup 기반 멀티
 ## 2. EKS 아키텍처 개요
 
 ### 2.1 전체 아키텍처
-![main](https://github.com/user-attachments/assets/8dd975e0-40b8-46d6-b5
+![image](https://github.com/user-attachments/assets/58832567-a3ac-47d3-86af-653896c84e77)
 ![aiac](https://github.com/user-attachments/assets/aaf57843-ff29-4e92-b36d-24f16390df7a)
 
 ---
@@ -190,6 +190,7 @@ data:
   NEXT_PUBLIC_API_URL: "https://api.youtil.com"
 ---
 apiVersion: v1
+
 kind: Secret
 metadata:
   name: backend-secret
